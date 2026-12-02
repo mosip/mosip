@@ -40,7 +40,7 @@ Exposure requires **all three** conditions on the same JVM:
 
 When all three conditions hold, an attacker who can send a crafted Base64 string to a pre-authentication decode path can corrupt heap memory in the service process, which may lead to remote code execution. The most exposed components are authentication and token-handling services, and Spring Boot services behind the API gateway.
 
-Deployments on ARM64/Graviton, or on older x86 CPUs without the AVX-512 flags above, are not currently exploitable.
+Deployments on ARM64/Graviton, or on older x86 CPUs without the AVX-512 flags above, are not currently exploitable. For example, AWS t3a, m5a and m6a instances (AMD Zen 1–3, no AVX-512) are not currently exploitable, whereas operators running on Ice Lake, Sapphire Rapids or Zen 4 hardware may be exposed.
 
 ## Resolution
 
@@ -91,20 +91,22 @@ Setting the variable triggers a rollout (restart) automatically. `JAVA_TOOL_OPTI
 If no JVM-options variable is set yet:
 
 ```bash
-kubectl -n $NS set env deploy/$DEP JAVA_TOOL_OPTIONS="-XX:-UseBASE64Intrinsics"
+kubectl -n "$NS" set env deploy/"$DEP" --containers="$C" JAVA_TOOL_OPTIONS="-XX:-UseBASE64Intrinsics"
 ```
 
-If one is **already set**, read the current value first:
+If one is **already set**, read the current value first (checks both variables):
 
 ```bash
-kubectl -n $NS set env deploy/$DEP --list | grep -E 'JAVA_TOOL_OPTIONS'
+kubectl -n "$NS" set env deploy/"$DEP" --containers="$C" --list | grep -E 'JAVA_TOOL_OPTIONS|JDK_JAVA_OPTIONS'
 ```
 
 Then re-set the same variable with its existing value plus the new flag appended (example for `JDK_JAVA_OPTIONS`):
 
 ```bash
-kubectl -n $NS set env deploy/$DEP JDK_JAVA_OPTIONS="<existing args> -XX:-UseBASE64Intrinsics"
+kubectl -n "$NS" set env deploy/"$DEP" --containers="$C" JDK_JAVA_OPTIONS="<existing args> -XX:-UseBASE64Intrinsics"
 ```
+
+`--containers="$C"` limits the change to the container selected in Step 2, so sidecars that set their own JVM options are not overwritten.
 
 ### Step 5: Wait for the rollout, then verify
 
