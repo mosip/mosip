@@ -210,6 +210,8 @@ WHERE cert_id IN (SELECT cert_id FROM affected)
 ```
 
 >**Note**: If Keymanager `Query 1` & `Query 2` return no rows, no affected eMudhra certificate is stored in `mosip_keymgr`. **Do not proceed with the remaining cleanup actions for this advisory.**
+>
+> **Exception — resuming an interrupted clean-up**: if the Keymanager clean-up below was already completed, empty results are expected, because the rows have been deleted. In that case the backup tables `keymgr.bak_emudhra_ca_cert_store` and `keymgr.bak_emudhra_partner_cert_store` still exist. Do not repeat the Keymanager steps; export `emudhra_ca_rows.csv` from `keymgr.bak_emudhra_ca_cert_store` (see the export at the end of the Keymanager clean-up) if you do not already have it, and continue with IDA and Master.
 
 #### Query 3 — Partner certificates MOSIP itself signed under an affected certificate
 
@@ -356,6 +358,8 @@ WHERE p.issuer_id IN (SELECT cert_id FROM affected)
 ```
 
 **Clean up** — four steps, in order. Nothing is deleted until step 4. **Do this section before IDA or Master below** — they need a file this produces.
+
+> **Note**: Pause partner onboarding (partner certificate uploads) from before Step 1 until the services have been restarted after the clean-up, and run Step 1 and Step 2 back to back. Keymanager writes a re-signed copy of every accepted partner certificate into `ca_cert_store`; a partner accepted between the two backups would be captured in one backup but not the other, and its trusted copy would survive the clean-up.
 
 **Step 1** — back up the affected `ca_cert_store` rows (covers Query 1, Query 2 and Query 4 together — no data changed):
 
@@ -1073,6 +1077,25 @@ Deleting these rows is database housekeeping — it stops Keymanager, IDA and Ma
 ## Verification
 
 **Re-check after remediation.** Re-run every query after the restart. All must return no rows.
+
+Once the partner rows are deleted, Keymanager Query 4 can no longer find a resigned copy that remains, because its join needs the deleted partner row. So also confirm that none of the backed-up rows is still present, running each statement in its own database. All must return no rows:
+
+```sql
+-- in mosip_keymgr
+SELECT 'ca_cert_store' AS what, cert_id FROM keymgr.ca_cert_store WHERE cert_id IN (SELECT cert_id FROM keymgr.bak_emudhra_ca_cert_store)
+UNION ALL
+SELECT 'partner_cert_store', cert_id FROM keymgr.partner_cert_store WHERE cert_id IN (SELECT cert_id FROM keymgr.bak_emudhra_partner_cert_store);
+```
+
+```sql
+-- in mosip_ida
+SELECT cert_id FROM ida.ca_cert_store WHERE cert_id IN (SELECT cert_id FROM ida.bak_emudhra_ca_cert_store);
+```
+
+```sql
+-- in mosip_master
+SELECT cert_id FROM master.ca_cert_store WHERE cert_id IN (SELECT cert_id FROM master.bak_emudhra_ca_cert_store);
+```
 
 ## References
 

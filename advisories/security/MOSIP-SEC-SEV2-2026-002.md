@@ -77,7 +77,8 @@ Don't assume a path; different services may run on different base images.
 ```bash
 kubectl get deploy -A | grep kernel-notification-service   # replace with your service's name
 NS=<namespace>; DEP=<deployment>
-C=$(kubectl -n $NS get deploy $DEP -o jsonpath='{.spec.template.spec.containers[0].name}')
+kubectl -n $NS get deploy $DEP -o jsonpath='{.spec.template.spec.containers[*].name}'   # list the containers
+C=<application-container>   # the container that runs the service's JVM, not a sidecar (e.g. a service-mesh proxy)
 JH=$(kubectl -n $NS exec deploy/$DEP -c $C -- sh -c 'readlink -f $(which java) | xargs dirname | xargs dirname')
 echo "JAVA_HOME=$JH"   # must not be empty
 ```
@@ -95,9 +96,10 @@ wc -l blocked.certs   # original count + up to 48 (fewer if some were already pr
 
 ### Step 5: Create the ConfigMap
 
-If multiple affected services share a namespace, create **one** ConfigMap per namespace and mount it into every Deployment in that namespace — `kubectl create configmap` will fail with "already exists" on the second service if you try to recreate it. This is only correct if Step 3/4's resulting `blocked.certs` is identical across those services; if a service is on a different base image/JDK build and Step 4's `wc -l` count differs from another service's, build and mount a **service-specific** ConfigMap (e.g. `$DEP-jdk-blocked-certs`) for that one instead of sharing.
+If multiple affected services share a namespace, create **one** ConfigMap per namespace and mount it into every Deployment in that namespace — `kubectl create configmap` will fail with "already exists" on the second service if you try to recreate it. This is only correct if Step 3/4's resulting `blocked.certs` is identical across those services. Compare the files themselves (for example with `cmp` or `sha256sum`), not only their line counts, since two images can have the same number of entries but different ones. If a service is on a different base image/JDK build and its file differs from another service's, build and mount a **service-specific** ConfigMap (e.g. `$DEP-jdk-blocked-certs`) for that one instead of sharing. Set `CM` to the ConfigMap name to use, and use the same name in Step 7 and in the rollback:
 ```bash
-kubectl -n $NS create configmap jdk-blocked-certs --from-file=blocked.certs --dry-run=client -o yaml | kubectl -n $NS apply -f -
+CM=jdk-blocked-certs   # or $DEP-jdk-blocked-certs for a service-specific ConfigMap
+kubectl -n $NS create configmap $CM --from-file=blocked.certs --dry-run=client -o yaml | kubectl -n $NS apply -f -
 ```
 
 ### Step 6: Back up the deployment
@@ -121,7 +123,7 @@ spec:
       volumes:
         - name: jdk-blocked-certs
           configMap:
-            name: jdk-blocked-certs
+            name: $CM
 "
 kubectl -n $NS rollout status deploy/$DEP
 ```
@@ -131,16 +133,18 @@ kubectl -n $NS rollout status deploy/$DEP
 ```bash
 kubectl -n $NS exec deploy/$DEP -c $C -- cat $JH/lib/security/blocked.certs | grep -cxFf emudhra-48.txt
 ```
-Must print 48 (or the count actually added in Step 4, if some entries were already present). Then confirm the pod is `Running`/`Ready`:
+Must print 48: the mounted file must contain all 48 fingerprints, including any that were already present in the image's own file. Then confirm the pod is `Running`/`Ready`:
 ```bash
 kubectl -n $NS get pods
 ```
 
 **Rollback**
 ```bash
-kubectl -n $NS apply -f $DEP-backup.yaml
-kubectl -n $NS delete configmap jdk-blocked-certs   # only once every Deployment sharing it has rolled back
+kubectl -n $NS rollout undo deploy/$DEP   # reverts Step 7, removing the added mount and volume
+kubectl -n $NS rollout status deploy/$DEP
+kubectl -n $NS delete configmap $CM   # only once every Deployment sharing it has rolled back
 ```
+Re-applying `$DEP-backup.yaml` on its own does not remove a volume or mount that was added with `kubectl patch`, so undo the rollout first and delete the ConfigMap only after that rollout has completed. Keep the backup as the reference copy of the original Deployment.
 
 ### Restart
 
@@ -166,8 +170,9 @@ Confirm exposure on a given service's running image before remediating:
 kubectl -n $NS exec deploy/$DEP -c $C -- sh -c \
   'readlink -f $(which java) | xargs dirname | xargs dirname'
 # then, with that path as $JH:
-kubectl -n $NS exec deploy/$DEP -c $C -- grep -c -f emudhra-48.txt $JH/lib/security/blocked.certs
+kubectl -n $NS exec deploy/$DEP -c $C -- cat $JH/lib/security/blocked.certs | grep -cxFf emudhra-48.txt
 ```
+(`emudhra-48.txt` is on your machine, so the file is read from the container and compared locally.)
 A result of `0` confirms the image's `blocked.certs` does not yet block any of the 48 affected fingerprints, and the service is exposed as described above.
 
 ### Re-check
