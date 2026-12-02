@@ -8,7 +8,10 @@ Security advisories are published through GitHub's **Security → Advisories** f
 
 | Advisory ID | Title | Severity | GHSA / CVE ID | Affected Modules / Versions | Published Date | Last Updated |
 | --- | --- | --- | --- | --- | --- | --- |
-| `MOSIP-SEC-SEV2-YYYY-001` | \[Advisory Title\] | SEV2 – High | \[GHSA ID / CVE ID, if applicable\] | \[Module / Version\] | YYYY-MM-DD | YYYY-MM-DD |
+| `MOSIP-SEC-SEV2-2026-001` | [Compromised eMudhra CA certificates may remain trusted in MOSIP CA certificate stores](https://github.com/mosip/mosip/security/advisories/GHSA-4x92-qxww-jf6c) | SEV2 – High | GHSA-4x92-qxww-jf6c / CVE-2026-91403 | keymanager, IDA, masterdata – >= 1.1.5.x, 1.2.x.x, 1.3.x | 2026-10-27 | 2026-10-27 |
+| `MOSIP-SEC-SEV2-2026-002` | [Compromised eMudhra CA certificates remain trusted by unpatched JVM versions in MOSIP service images](https://github.com/mosip/mosip/security/advisories/GHSA-6mf2-5m56-7m96) | SEV2 – High | GHSA-6mf2-5m56-7m96 / CVE-2026-91403 | Any MOSIP component reaching third-party services – >= 1.1.5.x | 2026-10-29 | 2026-10-29 |
+| `MOSIP-SEC-SEV2-2026-003` | [Compromised eMudhra CA certificates remain trusted by unpatched JVM versions in MOSIP service images – 8 additional intermediates (56 combined)](https://github.com/mosip/mosip/security/advisories/GHSA-wwwv-hgqp-j9xw) | SEV2 – High | GHSA-wwwv-hgqp-j9xw / CVE-2026-91403 | Any MOSIP component reaching third-party services – >= 1.1.5.x | 2026-11-20 | 2026-11-20 |
+| `MOSIP-SEC-SEV2-2026-004` | [Vulnerable OpenJDK Base64 decoder enables pre-authentication RCE (Java4Shell)](https://github.com/mosip/mosip/security/advisories/GHSA-j88r-fc75-vf4f) | SEV2 – High | GHSA-j88r-fc75-vf4f / CVE-2026-114938 | All MOSIP components (service images bundling OpenJDK 21) – >= 1.3.0 | 2026-11-25 | 2026-11-25 |
 
 Advisory IDs follow the format `MOSIP-SEC-<SEVERITY>-<YEAR>-<SEQUENCE>`. Security advisories may additionally have GitHub-generated GHSA identifiers and CVE identifiers, where applicable.
 
