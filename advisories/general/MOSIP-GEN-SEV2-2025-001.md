@@ -8,7 +8,7 @@
 | **Severity** | `SEV2 – High` |
 | **CVE ID** (security only) | `N/A` |
 | **CVSS score** (security only) | `N/A` |
-| **Status** | `Draft` |
+| **Status** | `Published` |
 | **Published** | `2025-09-19` |
 | **Last updated** | `2025-09-19` |
 
