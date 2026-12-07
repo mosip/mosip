@@ -2,14 +2,17 @@
 
 | Field | Value |
 |-------|-------|
-| **Advisory ID** | `MOSIP-SEC-SEV2-2026-005` |
+| **MOSIP Advisory ID** | `MOSIP-SEC-SEV2-2026-005` |
+| **GHSA ID** | NA |
+| **Link to advisory** | NA |
 | **Type** | Security |
-| **Severity** | SEV2 – High |
-| **CVE ID** (security only) |  |
-| **CVSS score** (security only) |  |
-| **Status** | `Draft` |
-| **Published** | |
-| **Last updated** | `2026-11-23` |
+| **Severity** | SEV1 – Critical |
+| **CVE ID** (security only) | NA |
+| **Weaknesses** | NA |
+| **CVSS score** (security only) | NA |
+| **Status** | `Published` |
+| **Published** | `2026-06-29` |
+| **Last updated** | `2026-06-29` |
 
 ## Summary
 
@@ -139,4 +142,4 @@ Additional guidance and release information will be shared as part of the forthc
 
 | Date | Version | Change |
 |------|---------|--------|
-| `Not provided in source document` | 1.0 | Initial publication |
+| `2026-06-29` | 1.0 | Initial publication |
