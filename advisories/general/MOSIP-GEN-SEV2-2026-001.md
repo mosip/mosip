@@ -3,12 +3,14 @@
 
 | Field | Value |
 |-------|-------|
-| **Advisory ID** | `MOSIP-INFRA-OBJ-0001` |
-| **Type** | General |
-| **Severity** | N/A |
-| **Status** | N/A |
-| **Published** | March 2026 |
-| **Last updated** | N/A |
+| **Advisory ID** | `MOSIP-GEN-SEV2-2025-001` |
+| **Type** | `General` |
+| **Severity** | `SEV2 – High` |
+| **CVE ID** (security only) | `N/A` |
+| **CVSS score** (security only) | `N/A` |
+| **Status** | `Published` |
+| **Published** | `2026-03-29` |
+| **Last updated** | `2026-03-29` |
 
 ## Summary
 
@@ -84,3 +86,9 @@ Security patches and critical bug fixes will continue only for existing MinIO Co
 ## Contact
 
 Countries requiring further guidance may contact their System Integrators. They may also seek assistance from the MOSIP team via [community@mosip.io](mailto:community@mosip.io) or [MOSIP Community](https://community.mosip.io).
+
+## Revision history
+
+| Date | Version | Change |
+|------|---------|--------|
+| `2026-03-29` | 1.0 | Initial publication |
