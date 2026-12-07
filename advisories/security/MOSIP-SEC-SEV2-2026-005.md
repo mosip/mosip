@@ -1,4 +1,4 @@
-# MOSIP-SEC-SEV1-2026-001: Critical Vulnerability in MOSIP Pre-Registration 1.1.5.x/1.2.0.x
+# MOSIP-SEC-SEV2-2026-005: Critical Vulnerability in MOSIP Pre-Registration 1.1.5.x/1.2.0.x
 
 | Field | Value |
 |-------|-------|
