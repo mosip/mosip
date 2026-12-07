@@ -2,9 +2,9 @@
 
 | Field | Value |
 |-------|-------|
-| **Advisory ID** | `MOSIP-SEC-SEV1-2026-001` |
+| **Advisory ID** | `MOSIP-SEC-SEV2-2026-005` |
 | **Type** | Security |
-| **Severity** | SEV1 – Critical |
+| **Severity** | SEV2 – High |
 | **CVE ID** (security only) |  |
 | **CVSS score** (security only) |  |
 | **Status** | `Draft` |
