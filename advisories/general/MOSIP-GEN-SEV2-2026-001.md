@@ -1,10 +1,10 @@
 > **PLACEHOLDER** — this advisory has not been published yet. Replace all `<placeholders>` before publishing.
 
-# MOSIP-GEN-SEV2-2026-002: <Short descriptive title>
+# MOSIP-GEN-SEV2-2026-001: <Short descriptive title>
 
 | Field | Value |
 |-------|-------|
-| **Advisory ID** | `MOSIP-GEN-SEV2-2026-002` |
+| **Advisory ID** | `MOSIP-GEN-SEV2-2026-001` |
 | **Type** | General |
 | **Severity** | SEV2 – High |
 | **Status** | `<Draft / Published / Updated / Withdrawn>` |
@@ -46,7 +46,7 @@ For security advisories, describe the vulnerability class without publishing a w
 
 | File | Description |
 |------|-------------|
-| [`<file name>`](../additionalfiles/MOSIP-GEN-SEV2-2026-002/<file name>) | `<description>` |
+| [`<file name>`](../additionalfiles/MOSIP-GEN-SEV2-2026-001/<file name>) | `<description>` |
 
 ## References
 
