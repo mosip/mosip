@@ -1,9 +1,9 @@
 
-# MOSIP-INFRA-OBJ-0001: MinIO Community Edition – Maintenance Mode Advisory
+# MOSIP-GEN-SEV2-2026-001: MinIO Community Edition – Maintenance Mode Advisory
 
 | Field | Value |
 |-------|-------|
-| **Advisory ID** | `MOSIP-GEN-SEV2-2025-001` |
+| **Advisory ID** | `MOSIP-GEN-SEV2-2026-001` |
 | **Type** | `General` |
 | **Severity** | `SEV2 – High` |
 | **CVE ID** (security only) | `N/A` |
