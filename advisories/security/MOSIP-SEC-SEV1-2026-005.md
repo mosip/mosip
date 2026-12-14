@@ -1,8 +1,8 @@
-# MOSIP-SEC-SEV2-2026-005: Critical Vulnerability in MOSIP Pre-Registration 1.1.5.x/1.2.0.x
+# MOSIP-SEC-SEV1-2026-005: Critical Vulnerability in MOSIP Pre-Registration 1.1.5.x/1.2.0.x
 
 | Field | Value |
 |-------|-------|
-| **MOSIP Advisory ID** | `MOSIP-SEC-SEV2-2026-005` |
+| **MOSIP Advisory ID** | `MOSIP-SEC-SEV1-2026-005` |
 | **GHSA ID** | NA |
 | **Link to advisory** | NA |
 | **Type** | Security |
