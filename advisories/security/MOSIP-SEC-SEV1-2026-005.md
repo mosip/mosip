@@ -106,7 +106,7 @@ As part of the mitigation measures, we are sharing the fix implemented in the V3
 3. Update the encrypted value for the following property in `mosip-config/pre-registration-default.properties`:
 
    ```properties
-   prereg.auth.jwt.secret=<encrypted secret>
+   prereg.auth.jwt.secret={cipher}<encrypted secret>
    ```
 
 4. Restart all Pre-Registration services to apply the updated configuration.
