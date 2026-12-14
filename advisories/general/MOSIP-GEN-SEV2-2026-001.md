@@ -33,7 +33,7 @@ MinIO was referenced in MOSIP documentation as a sample implementation of an S3-
 The MinIO Community Edition has entered maintenance mode with the following restrictions now in effect:
 
 - No new features, architectural changes, or issue reviews will be accepted for the community edition.
-- Security patches and critical bug fixes will continue only for existing deployments – no forward development.
+- Critical security fixes for existing deployments may be evaluated case by case. Security patches are not guaranteed.
 - Pre-compiled binaries and official Docker images have been discontinued.
 - Distribution has shifted to source-only under the AGPLv3 licence, significantly increasing the operational burden on implementers.
 - Countries deploying MinIO Community Edition for new projects face a product with no active development roadmap and increasing self-maintenance overhead.
@@ -76,7 +76,8 @@ The following are illustrative examples of S3-compatible object store solutions.
 
 ## Workarounds / mitigations
 
-Security patches and critical bug fixes will continue only for existing MinIO Community Edition deployments – no forward development.
+Critical security fixes for existing MinIO Community Edition deployments may be evaluated case by case. Security patches are not guaranteed.
+
 
 ## References
 
