@@ -17,6 +17,8 @@ Each advisory provides relevant details on the concern, affected components or v
 | Advisory ID | Title | Severity | Affected Modules / Versions | Published Date | Last Updated |
 | --- | --- | --- | --- | --- | --- |
 | `MOSIP-GEN-SEV1-YYYY-001` | \[Advisory Title\] | SEV1 – Critical | \[Module / Version\] | YYYY-MM-DD | YYYY-MM-DD |
+| `MOSIP-GEN-SEV2-2025-001` | [Bitnami free catalog changes affecting MOSIP images and charts](MOSIP-GEN-SEV2-2025-001.md) | SEV2 – High | Bitnami-based MOSIP infrastructure components | 2025-09-19 | 2025-09-19 |
+| `MOSIP-GEN-SEV2-2026-001` | [MinIO Community Edition – Maintenance Mode Advisory](MOSIP-GEN-SEV2-2026-001.md) | SEV2 – High | MinIO Community Edition deployments | 2026-03-29 | 2026-03-29 |
 
 Advisory IDs follow the format `MOSIP-GEN-<SEVERITY>-<YEAR>-<SEQUENCE>`.
 
