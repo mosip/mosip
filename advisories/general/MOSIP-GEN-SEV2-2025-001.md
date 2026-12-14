@@ -92,7 +92,8 @@ MOSIP recommends that all partners, implementing countries, and users take immed
 
 **2. Test fallback / patching**
 
-- Override image repositories in Helm values or Kubernetes manifests to use `docker.io/bitnamilegacy` or `bitnamisecure` (if available) when possible.
+- For a temporary fallback, use the available `docker.io/bitnamilegacy` image.
+- For subscribed images, use the registry and image references provided with the Bitnami Secure Images subscription.
 - Mirror or pull images locally into your own registry for critical services to ensure future resilience.
 
 **3. Update CI/CD pipelines**
