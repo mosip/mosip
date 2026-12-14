@@ -66,7 +66,8 @@ As part of the mitigation measures, we are sharing the fix implemented in the V3
 2. Add the generated secret to the `conf-secrets-various` secret in both the `config-server` and `conf-secrets` namespaces. Ensure the key-value pair is configured as follows:
 
    ```yaml
-   prereg-auth-jwt-secret: <generated Base64-encoded secret>
+   stringData:
+      prereg-auth-jwt-secret: <generated Base64-encoded secret>
    ```
 
 3. Update the following property in `mosip-config/pre-registration-default.properties`:
