@@ -100,9 +100,9 @@ MOSIP recommends that all partners, implementing countries, and users take immed
 - Ensure pipelines do not fail due to missing versioned tags.
 - Make image references parameterizable/configurable so that switching repositories and tags is easier.
 
-**4. Run smoke tests during brownout windows**
+**4. Test image availability failures in staging**
 
-- Use scheduled brownouts to simulate image availability failures.
+- Simulate a registry pull failure in staging and run the smoke tests.
 - Ensure systems remain functional when certain Bitnami images are unavailable.
 
 ### Medium-term actions
