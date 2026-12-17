@@ -116,7 +116,7 @@ MOSIP will assess reported vulnerabilities and determine the appropriate course 
 
 **Important:** Please do not disclose potential security vulnerabilities through public GitHub issues, pull requests, or discussion forums before they have been appropriately assessed.
 
-For detailed reporting instructions, scope, and disclosure practices, refer to the [**MOSIP Security Vulnerability Disclosure Policy - To be published shortly**]([LINK-TO-BE-PUBLISHED-SECURITY-POLICY](https://github.com/mosip/mosip/wiki/MOSIP-Security-Vulnerability-Disclosure-Policy)).
+For detailed reporting instructions, scope, and disclosure practices, refer to the [**MOSIP Security Vulnerability Disclosure Policy **](https://github.com/mosip/mosip/wiki/MOSIP-Security-Vulnerability-Disclosure-Policy).
 
 * * *
 
